@@ -1,10 +1,12 @@
 from uranium.errors import UraniumError, UraniumRuntimeError
+from uranium.multiline_collector import MultilineCollector
 from uranium.statement_parser import Assignment, Evaluation, StatementParser
 
 
 class Interpreter:
     def __init__(self, builtins):
         self.statement_parser = StatementParser()
+        self.multiline_collector = MultilineCollector()
         self.global_namespace = {"__builtins__": {}, **builtins}
         self.variables = {}
         self.statement_runners = {
@@ -12,9 +14,14 @@ class Interpreter:
             Evaluation: self.run_evaluation,
         }
 
+    def add_builtins(self, builtins):
+        self.global_namespace.update(builtins)
+
     def run_source(self, source):
-        for line_number, text in enumerate(source.splitlines(), start=1):
-            self.run_line(text, line_number)
+        last_value = None
+        for line_number, text in self.multiline_collector.group(source.splitlines()):
+            last_value = self.run_line(text, line_number)
+        return last_value
 
     def run_line(self, text, line_number):
         statement = self.statement_parser.parse(text, line_number)

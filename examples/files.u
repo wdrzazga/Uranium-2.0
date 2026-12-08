@@ -1,0 +1,10 @@
+notes = file("notes.txt") #creates the object, not the file on disk
+notes.write("x = 10\n")
+notes.append("x * 2\n")
+print "exists:", notes.exists()
+print notes.read()
+print "lines:", notes.lines()
+result = eval(notes) #runs the file as Uranium code, returns the last value
+print "result:", result, "x:", x
+print "sum:", eval("2 + 3 * 4")
+notes.delete()

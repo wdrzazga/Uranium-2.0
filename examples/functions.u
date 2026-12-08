@@ -1,0 +1,15 @@
+greet = function("print 'Hello from a function!'")
+greet()
+
+x = 3
+square = function("x * x") #returns the value of its last line
+print "square:", square()
+x = 7
+print "square:", square() #uses the current x
+
+script = file("greet.u")
+script.write("print 'Hello from a file!'\nname = 'Uranium'\n")
+from_file = function(script) #the file is read on every call, so edits take effect
+from_file()
+print "name:", name
+script.delete()

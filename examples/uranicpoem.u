@@ -1,0 +1,10 @@
+print ("""
+Kursor mruga: U> — czeka na znak,
+x = 4 bez let, bo po co tak?
+file, function, math w kieszeni ma,
+i świeci zielono, gdy kod bledami sra.
+Czarnobyl by nie wybuchnal
+Gdyby kod reaktora napisano
+w uranie
+Drogi Janie, tepy baranie.
+""")

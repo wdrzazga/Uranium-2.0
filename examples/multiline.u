@@ -1,0 +1,18 @@
+poem = (
+"""Roses are red,
+uranium glows green,
+this string has three lines
+"""
+)
+print poem
+
+print(
+	"area of a circle:", #comments still work inside
+	pi * pow(2, 2)
+)
+
+total = (
+	1 + 2 +
+	3 + 4
+)
+print "total:", total

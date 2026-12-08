@@ -1,0 +1,18 @@
+distance = 42[km]
+time = 3.5[h]
+speed = distance / time
+print "speed:", speed
+print "in m/s:", speed.to(m/s)
+
+print "total:", 1[km] + 250[m]
+print "ratio:", 1[km] / 1[m]
+
+force = 80[kg] * 9.81[m/s^2]
+print "weight:", force.to(N)
+print "same force:", 784.8[kg*m/(s^2)]
+
+mile = unit("mile", 1609.344[m])
+print "marathon:", distance.to(mile)
+print "longer than 26 miles?", distance > 26[mile]
+
+print 3[m] + 2[s]

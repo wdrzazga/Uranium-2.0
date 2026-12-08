@@ -14,11 +14,25 @@ def load_builtin_module(path):
     return module
 
 
-def collect_builtins():
+def load_builtin_modules():
     builtin_directory = Path(__file__).parent / "built-in"
-    functions = load_builtin_module(builtin_directory / "functions.py")
-    classes = load_builtin_module(builtin_directory / "classes.py")
-    return {**getattr(functions, "FUNCTIONS", {}), **getattr(classes, "CLASSES", {})}
+    builtin_paths = sorted(builtin_directory.glob("*.py"))
+    return [load_builtin_module(path) for path in builtin_paths if path.name != "__init__.py"]
+
+
+def create_interpreter():
+    builtins = {}
+    interpreter_builtin_factories = {}
+    for module in load_builtin_modules():
+        for dictionary_name in ("FUNCTIONS", "CLASSES", "UNITS"):
+            builtins.update(getattr(module, dictionary_name, {}))
+        for dictionary_name in ("INTERPRETER_FUNCTIONS", "INTERPRETER_CLASSES"):
+            interpreter_builtin_factories.update(getattr(module, dictionary_name, {}))
+    interpreter = Interpreter(builtins)
+    interpreter.add_builtins(
+        {name: create_builtin(interpreter) for name, create_builtin in interpreter_builtin_factories.items()}
+    )
+    return interpreter
 
 
 def run_file(path, interpreter):
@@ -32,7 +46,7 @@ def run_file(path, interpreter):
 
 
 def main():
-    interpreter = Interpreter(collect_builtins())
+    interpreter = create_interpreter()
     if len(sys.argv) > 1:
         return run_file(sys.argv[1], interpreter)
     return Console(interpreter).run()
@@ -40,3 +54,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+#TODO
+#Wiecej jednostek
