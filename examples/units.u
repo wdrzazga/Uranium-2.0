@@ -3,16 +3,37 @@ time = 3.5[h]
 speed = distance / time
 print "speed:", speed
 print "in m/s:", speed.to(m/s)
+print "in mph:", speed.to(mph)
 
 print "total:", 1[km] + 250[m]
 print "ratio:", 1[km] / 1[m]
+print "area:", 1[m] * 1[m]
+print "room:", 4[m] * 5[m] * 2.5[m]
+print "in litres:", (4[m] * 5[m] * 2.5[m]).to(L)
 
 force = 80[kg] * 9.81[m/s^2]
-print "weight:", force.to(N)
-print "same force:", 784.8[kg*m/(s^2)]
+print "weight:", force
+print "in newtons:", force.to(N)
 
-mile = unit("mile", 1609.344[m])
 print "marathon:", distance.to(mile)
 print "longer than 26 miles?", distance > 26[mile]
+
+print "kettle:", (2[kW] * 3[min]).to(kWh)
+print "sin 90 degrees:", sin(90[deg])
+print "resistance:", (230[V] / 10[mA]).to(kohm)
+
+furlong = unit(201.168[m])
+print "furlongs:", distance.to(furlong)
+
+newton = unit((kg * m) / s^2)
+print "my newton:", force.to(newton)
+print "push:", 5[newton] + 2[N]
+
+dozen = unit(12)
+print "eggs:", 3[dozen] + 6
+
+speed_of_light = unit(299792458[m/s])
+print "rocket:", 0.1[speed_of_light].to(km/s)
+print "area in m^2:", (4[km] * 3[m]).to(m^2)
 
 print 3[m] + 2[s]

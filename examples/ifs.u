@@ -1,0 +1,34 @@
+temperature = 23
+
+if temperature > 30 (
+	print "hot"
+) elseif temperature > 15 (
+	print "nice"
+) else (
+	print "cold"
+)
+
+distance = 12[km]
+if distance > 10[km] (
+	print "long walk:", distance
+	tired = True
+) else if distance > 1[km] ( #'else if' works too
+	print "short walk"
+	tired = False
+) else (
+	print "a few steps"
+	tired = False
+)
+
+if tired (
+	if distance > 20[km] (
+		print "very tired"
+	) else (
+		print "a bit tired"
+	)
+)
+
+name = "Wiktor"
+if name == "Wiktor" and temperature < 25 (
+	print "hello", name
+)

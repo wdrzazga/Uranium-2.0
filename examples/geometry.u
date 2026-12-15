@@ -1,0 +1,5 @@
+side = 2[m]
+greeting = "geometry module loaded"
+square_area = function("side^2")
+cube_volume = function("side^3")
+tesseract_hypervolume = function("side^4")

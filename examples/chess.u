@@ -1,0 +1,30 @@
+chessy = module("chessy")
+game = chessy.board()
+game.show()
+
+print "e2e4 legal?", game.is_legal("e2e4")
+print "e2e5 legal?", game.is_legal("e2e5")
+print "why not e2e5:", game.explain("e2e5")
+print "knight on g1 can go to:", game.legal_moves("g1")
+
+game.move("e2e4")
+game.move("e7e5")
+game.move("f1c4")
+game.move("b8c6")
+game.move("d1h5")
+game.move("g8f6")
+game.move("h5f7")
+game.show()
+print "checkmate?", game.is_checkmate()
+
+game.undo()
+print "after undo:", game.turn, "to move"
+print "position:", game.fen()
+
+endgame = chessy.board("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1")
+endgame.show()
+print "castle kingside?", endgame.is_legal("e1g1")
+endgame.move("e1g1")
+endgame.show()
+
+game.move("e8e7")

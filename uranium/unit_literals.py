@@ -8,13 +8,37 @@ class UnitLiteralRewriter:
     def __init__(self):
         self.opening_bracket = "["
         self.closing_bracket = "]"
-        self.unit_power_symbol = "^"
+        self.uranium_power_symbol = "^"
         self.python_power_symbol = "**"
+        self.quantity_function_name = "uranium_quantity"
 
     def rewrite(self, source):
+        return self.rewrite_unit_literals(self.rewrite_powers(source))
+
+    def read_tokens(self, source):
         try:
-            tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
+            return list(tokenize.generate_tokens(io.StringIO(source).readline))
         except (tokenize.TokenError, SyntaxError):
+            return None
+
+    def rewrite_powers(self, source):
+        tokens = self.read_tokens(source)
+        if tokens is None:
+            return source
+        text = SourceText(source)
+        rewritten_pieces = []
+        copied_until = 0
+        for token in tokens:
+            if token.type == tokenize.OP and token.string == self.uranium_power_symbol:
+                rewritten_pieces.append(source[copied_until:text.offset(token.start)])
+                rewritten_pieces.append(self.python_power_symbol)
+                copied_until = text.offset(token.end)
+        rewritten_pieces.append(source[copied_until:])
+        return "".join(rewritten_pieces)
+
+    def rewrite_unit_literals(self, source):
+        tokens = self.read_tokens(source)
+        if tokens is None:
             return source
         text = SourceText(source)
         rewritten_pieces = []
@@ -26,9 +50,9 @@ class UnitLiteralRewriter:
                 index += 1
                 continue
             number_token = tokens[index]
-            unit_expression = self.unit_expression(text, tokens[index + 1], tokens[closing_index], tokens[index + 2:closing_index])
+            unit_expression = text.between(tokens[index + 1].end, tokens[closing_index].start)
             rewritten_pieces.append(source[copied_until:text.offset(number_token.start)])
-            rewritten_pieces.append(f"({number_token.string}*({unit_expression}))")
+            rewritten_pieces.append(f"{self.quantity_function_name}({number_token.string}, {unit_expression})")
             copied_until = text.offset(tokens[closing_index].end)
             index = closing_index + 1
         rewritten_pieces.append(source[copied_until:])
@@ -48,14 +72,3 @@ class UnitLiteralRewriter:
                 if depth == 0:
                     return closing_index
         return None
-
-    def unit_expression(self, text, opening_token, closing_token, inner_tokens):
-        pieces = []
-        cursor = opening_token.end
-        for token in inner_tokens:
-            if token.type == tokenize.OP and token.string == self.unit_power_symbol:
-                pieces.append(text.between(cursor, token.start))
-                pieces.append(self.python_power_symbol)
-                cursor = token.end
-        pieces.append(text.between(cursor, closing_token.start))
-        return "".join(pieces)

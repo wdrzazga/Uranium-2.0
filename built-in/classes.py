@@ -42,13 +42,14 @@ def create_U_Function(interpreter):
 	class U_Function:
 		def __init__(self, source):
 			self.source = source
+			self.home_scope = interpreter.current_scope()
 
 		def __repr__(self):
 			return f"function({self.source!r})"
 
 		def __call__(self):
 			try:
-				return interpreter.run_source(self.code())
+				return interpreter.run_source(self.code(), self.home_scope)
 			except UraniumError as error:
 				raise ValueError(f"in function, {error}") from None
 

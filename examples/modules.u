@@ -1,0 +1,14 @@
+geometry = module("examples/geometry.u")
+print geometry.greeting
+print "side:", geometry.side
+print "square:", geometry.square_area()
+print "cube:", geometry.cube_volume()
+print "tesseract:", geometry.tesseract_hypervolume()
+
+side = 100[km]
+print "my side is separate:", side, "module side is still", geometry.side
+
+same = module("examples/geometry")
+print "loaded once:", same == geometry
+
+print geometry.missing

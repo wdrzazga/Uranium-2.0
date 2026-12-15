@@ -1,0 +1,29 @@
+countdown = program(
+"""
+10 count = 5
+20 print "T minus", count
+30 count = count - 1
+40 if count > 0 (
+50 	goto 20
+60 )
+70 print "liftoff!"
+"""
+)
+countdown.list()
+countdown.run()
+
+guess = program()
+guess.line(10, 'tries = 0')
+guess.line(20, 'tries = tries + 1')
+guess.line(30, 'answer = input("Guess the number (1-10): ")')
+guess.line(40, 'if answer == "7" (')
+guess.line(50, '	print "correct after", tries, "tries"')
+guess.line(60, '	break')
+guess.line(70, ')')
+guess.line(80, 'print "nope, try again"')
+guess.line(90, 'goto 20')
+guess.run()
+
+guess.line(35, 'print "you typed", answer')
+guess.delete(80)
+guess.list()
